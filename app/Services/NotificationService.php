@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Log;
 use Kreait\Firebase\Factory;
 use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification as FCMNotification;
-use Kreait\Firebase\Messaging\Topic;
 
 class NotificationService
 {
@@ -195,7 +194,8 @@ class NotificationService
                 'type' => $data['type'] ?? 'general',
             ], $data);
             
-            $message = CloudMessage::withTarget('topic', $topic)
+            $message = CloudMessage::new()
+                ->withTopic($topic)
                 ->withNotification($notification)
                 ->withData($messageData)
                 ->withAndroidConfig([
@@ -240,7 +240,8 @@ class NotificationService
                 'type' => $data['type'] ?? 'general',
             ], $data);
             
-            $message = CloudMessage::withTarget('token', $fcmToken)
+            $message = CloudMessage::new()
+                ->withToken($fcmToken)
                 ->withNotification($notification)
                 ->withData($messageData)
                 ->withAndroidConfig([

@@ -17,6 +17,7 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+/user_apk/kyaw_zaw_app/
 
 # Firebase Service Account (contains private keys - NEVER commit!)
 /service_account/

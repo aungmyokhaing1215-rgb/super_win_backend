@@ -5,23 +5,23 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.1",
-        "bavix/laravel-wallet": "^10.1",
+        "php": "^8.3",
+        "bavix/laravel-wallet": "^12.1.3",
         "elephantio/elephant.io": "^5.1",
         "guzzlehttp/guzzle": "^7.2",
-        "kreait/firebase-php": "^7.24",
-        "laravel-notification-channels/fcm": "^4.5",
-        "laravel/framework": "^10.10",
-        "laravel/sanctum": "^3.3",
-        "laravel/tinker": "^2.8"
+        "kreait/firebase-php": "^8.8",
+        "laravel-notification-channels/fcm": "^6.2",
+        "laravel/framework": "^13.44",
+        "laravel/sanctum": "^4.5",
+        "laravel/tinker": "^3.2"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9.1",
         "laravel/pint": "^1.0",
-        "laravel/sail": "^1.18",
+        "laravel/sail": "^1.72",
         "mockery/mockery": "^1.4.4",
-        "nunomaduro/collision": "^7.0",
-        "phpunit/phpunit": "^10.1",
+        "nunomaduro/collision": "^8.10",
+        "phpunit/phpunit": "^12.5",
         "spatie/laravel-ignition": "^2.0"
     },
     "autoload": {

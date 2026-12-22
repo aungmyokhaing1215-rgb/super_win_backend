@@ -29,6 +29,10 @@ Install frontend dependencies with `npm install`. Run the app locally with `php 
 
 Admin sign-in uses the existing Sanctum bearer-token endpoints at `/api/admin/login`, `/api/admin/check`, and `/api/admin/logout`. The dashboard requests `/api/admin/dashboard`; until that endpoint is implemented, the UI clearly labels its preview data. The Categories screen uses the existing admin categories CRUD endpoints with paginated search and description filtering.
 
+The admin navigation also includes Posts, Contacts, Banners, Banner text, Pig vaccines, Layer vaccines, Products, Users, View analytics, and Chat. Resource screens use the existing `/api/admin/*` routes and only expose actions supported by those endpoints. View analytics currently supports post views and displays IP address/user-agent data, so access should remain restricted to authorized administrators.
+
+Chat has two distinct contexts: the admin inbox uses `/api/admin/chat/*`, while the optional player-side session uses the public user's phone/password login and `/api/public/chat/messages`. The player token is held separately in the current browser tab's session storage and is cleared on sign-out; it is never attached to admin API requests.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.

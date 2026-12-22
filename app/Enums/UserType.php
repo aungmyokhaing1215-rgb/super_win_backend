@@ -44,7 +44,7 @@ enum UserType: string
     public function getUsername(): string
     {
         return match ($this) {
-            self::SuperAdmin => 'superwin',
+            self::SuperAdmin => 'admin',
             self::User => 'user',
         };
     }
@@ -52,7 +52,7 @@ enum UserType: string
     public function getPhone(): string
     {
         return match ($this) {
-            self::SuperAdmin => '09123456789',
+            self::SuperAdmin => '09431122769',
             self::User => '09123456797',
         };
     }

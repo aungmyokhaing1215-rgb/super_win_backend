@@ -27,7 +27,7 @@ const Footer = () => {
               <div className="w-10 h-10 bg-gradient-to-br from-amber-600 to-amber-800 rounded-lg flex items-center justify-center">
                 <span className="text-white text-xl font-bold">🐷</span>
               </div>
-              <h3 className="text-xl font-bold">SUPERWINLIVESTOCKGROUP</h3>
+              <h3 className="text-xl font-bold">KyawZawLIVESTOCKGROUP</h3>
             </div>
             <p className="text-gray-300 mb-4 leading-relaxed">
               Your trusted partner in livestock farming. We specialize in high-quality pig and hen feed products, dedicated to supporting farmers with nutritious solutions for healthy and productive livestock. Experience excellence in animal nutrition and farm management.
@@ -96,7 +96,7 @@ const Footer = () => {
         <div className="border-t border-gray-700 mt-8 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-400 text-sm mb-4 md:mb-0">
-              © {currentYear} SUPERWINLIVESTOCKGROUP. All rights reserved.
+              © {currentYear} KyawZawLIVESTOCKGROUP. All rights reserved.
             </p>
             <div className="flex items-center space-x-4 text-sm text-gray-400">
               <span>Livestock Feed Solutions</span>

@@ -23,7 +23,7 @@ class BannerTextSeeder extends Seeder
 
         $bannerTexts = [
             [
-                'text' => 'Welcome to SUPERWINLIVESTOCKGROUP - Your trusted partner in livestock farming and premium feed solutions',
+                'text' => 'Welcome to KyawZawLIVESTOCKGROUP - Your trusted partner in livestock farming and premium feed solutions',
                 'is_active' => true,
             ],
             [
@@ -47,7 +47,7 @@ class BannerTextSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'text' => 'Quality feed, quality livestock - Experience the difference with SUPERWINLIVESTOCKGROUP products',
+                'text' => 'Quality feed, quality livestock - Experience the difference with KyawZawLIVESTOCKGROUP products',
                 'is_active' => true,
             ],
         ];

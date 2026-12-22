@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
             RoleUserTableSeeder::class,
             PaymentTypeTableSeeder::class,
             UserPaymentTableSeeder::class,
-            // SUPERWINLIVESTOCKGROUP Seeders
+            // KyawZawLIVESTOCKGROUP Seeders
             CategorySeeder::class,
             PostSeeder::class,
             //DhammaSeeder::class,

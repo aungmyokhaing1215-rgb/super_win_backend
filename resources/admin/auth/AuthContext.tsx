@@ -8,6 +8,7 @@ import {
     type ReactNode,
 } from 'react';
 import api, { TOKEN_STORAGE_KEY } from '../api/client';
+import { PLAYER_CHAT_TOKEN_KEY } from '../api/playerChatClient';
 import type { AdminUser, AuthResponse } from '../types';
 
 interface AuthContextValue {
@@ -28,6 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         const onUnauthorized = () => {
             window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+            window.sessionStorage.removeItem(PLAYER_CHAT_TOKEN_KEY);
             setToken(null);
             setUser(null);
             setIsLoading(false);
@@ -93,6 +95,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             }
         } finally {
             window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+            window.sessionStorage.removeItem(PLAYER_CHAT_TOKEN_KEY);
             setToken(null);
             setUser(null);
         }

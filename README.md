@@ -7,19 +7,6 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
 ## Admin console
 
@@ -28,6 +15,10 @@ The React admin SPA is under `resources/admin` and is served at `/admin` (includ
 Install frontend dependencies with `npm install`. Run the app locally with `php artisan serve` and `npm run dev` in separate terminals; create production assets with `npm run build`. Set `VITE_API_BASE_URL` when the API is hosted at a different origin; otherwise requests use `/api`. The Vite dev server proxies `/api` to `http://127.0.0.1:8000`.
 
 Admin sign-in uses the existing Sanctum bearer-token endpoints at `/api/admin/login`, `/api/admin/check`, and `/api/admin/logout`. The dashboard requests `/api/admin/dashboard`; until that endpoint is implemented, the UI clearly labels its preview data. The Categories screen uses the existing admin categories CRUD endpoints with paginated search and description filtering.
+
+The admin navigation also includes Posts, Contacts, Banners, Banner text, Pig vaccines, Layer vaccines, Products, Users, View analytics, and Chat. Resource screens use the existing `/api/admin/*` routes and only expose actions supported by those endpoints. View analytics currently supports post views and displays IP address/user-agent data, so access should remain restricted to authorized administrators.
+
+Chat has two distinct contexts: the admin inbox uses `/api/admin/chat/*`, while the optional player-side session uses the public user's phone/password login and `/api/public/chat/messages`. The player token is held separately in the current browser tab's session storage and is cleared on sign-out; it is never attached to admin API requests.
 
 ## Learning Laravel
 

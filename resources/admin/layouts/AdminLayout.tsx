@@ -4,21 +4,52 @@ import {
     ChevronDown,
     ChevronLeft,
     Command,
+    FileText,
+    Image,
     LayoutDashboard,
     LogOut,
+    Mail,
     Menu,
+    MessageCircle,
+    Package,
     Settings2,
     Shapes,
+    Users,
     X,
 } from 'lucide-react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { useToast } from '../components/ToastProvider';
 
-const navigation = [
-    { label: 'Overview', path: '/admin', icon: LayoutDashboard, end: true },
-    { label: 'Categories', path: '/admin/categories', icon: Shapes, end: false },
-    { label: 'Settings', path: '/admin/settings', icon: Settings2, end: false },
+const navigationSections = [
+    {
+        label: 'Workspace',
+        items: [
+            { label: 'Overview', path: '/admin', icon: LayoutDashboard, end: true },
+            { label: 'Categories', path: '/admin/categories', icon: Shapes, end: false },
+        ],
+    },
+    {
+        label: 'Content',
+        items: [
+            { label: 'Posts', path: '/admin/resources/posts', icon: FileText, end: false },
+            { label: 'Contacts', path: '/admin/contacts', icon: Mail, end: false },
+            { label: 'Banners', path: '/admin/resources/banners', icon: Image, end: false },
+            { label: 'Banner text', path: '/admin/resources/banner-texts', icon: FileText, end: false },
+            { label: 'Pig vaccines', path: '/admin/resources/pig-vaccines', icon: Shapes, end: false },
+            { label: 'Layer vaccines', path: '/admin/resources/layer-vaccines', icon: Shapes, end: false },
+            { label: 'Products', path: '/admin/resources/products', icon: Package, end: false },
+        ],
+    },
+    {
+        label: 'Operations',
+        items: [
+            { label: 'Users', path: '/admin/users', icon: Users, end: false },
+            { label: 'Views', path: '/admin/views', icon: Activity, end: false },
+            { label: 'Chat', path: '/admin/chat', icon: MessageCircle, end: false },
+            { label: 'Settings', path: '/admin/settings', icon: Settings2, end: false },
+        ],
+    },
 ];
 
 const pageDetails: Record<string, { title: string; subtitle: string }> = {
@@ -33,6 +64,46 @@ const pageDetails: Record<string, { title: string; subtitle: string }> = {
     '/admin/settings': {
         title: 'Settings',
         subtitle: 'Manage your profile and workspace preferences.',
+    },
+    '/admin/contacts': {
+        title: 'Contacts',
+        subtitle: 'Review and respond to messages submitted from the public site.',
+    },
+    '/admin/users': {
+        title: 'Users',
+        subtitle: 'Browse accounts and filter the user list by role.',
+    },
+    '/admin/views': {
+        title: 'Views',
+        subtitle: 'Review post view counts and recent request details.',
+    },
+    '/admin/chat': {
+        title: 'Chat',
+        subtitle: 'Manage assigned user conversations or inspect an authorized player session.',
+    },
+    '/admin/resources/posts': {
+        title: 'Posts',
+        subtitle: 'Create and publish content for the public site.',
+    },
+    '/admin/resources/banners': {
+        title: 'Banners',
+        subtitle: 'Manage public banner images and visibility.',
+    },
+    '/admin/resources/banner-texts': {
+        title: 'Banner text',
+        subtitle: 'Manage text shown in the public banner area.',
+    },
+    '/admin/resources/pig-vaccines': {
+        title: 'Pig vaccines',
+        subtitle: 'Maintain the pig vaccine schedule.',
+    },
+    '/admin/resources/layer-vaccines': {
+        title: 'Layer vaccines',
+        subtitle: 'Maintain the layer vaccine schedule.',
+    },
+    '/admin/resources/products': {
+        title: 'Products',
+        subtitle: 'Manage product information and availability.',
     },
 };
 
@@ -91,24 +162,28 @@ export default function AdminLayout() {
                         <X size={18} />
                     </button>
                 </div>
-                <div className="px-3 pt-7">
-                    {!collapsed && <p className="nav-section-label">Workspace</p>}
-                    <nav className="mt-3 space-y-1" aria-label="Main navigation">
-                        {navigation.map(({ label, path, icon: Icon, end }) => (
-                            <NavLink
-                                key={path}
-                                to={path}
-                                end={end}
-                                title={collapsed ? label : undefined}
-                                onClick={() => setMobileOpen(false)}
-                                className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''} ${collapsed ? 'justify-center px-0' : ''}`}
-                            >
-                                <Icon size={18} strokeWidth={1.8} />
-                                {!collapsed && <span>{label}</span>}
-                                {!collapsed && label === 'Overview' && <span className="nav-indicator" />}
-                            </NavLink>
-                        ))}
-                    </nav>
+                <div className="min-h-0 flex-1 overflow-y-auto px-3 pt-7">
+                    {navigationSections.map((section) => (
+                        <div className="mb-5" key={section.label}>
+                            {!collapsed && <p className="nav-section-label">{section.label}</p>}
+                            <nav className="mt-3 space-y-1" aria-label={`${section.label} navigation`}>
+                                {section.items.map(({ label, path, icon: Icon, end }) => (
+                                    <NavLink
+                                        key={path}
+                                        to={path}
+                                        end={end}
+                                        title={collapsed ? label : undefined}
+                                        onClick={() => setMobileOpen(false)}
+                                        className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''} ${collapsed ? 'justify-center px-0' : ''}`}
+                                    >
+                                        <Icon size={18} strokeWidth={1.8} />
+                                        {!collapsed && <span>{label}</span>}
+                                        {!collapsed && label === 'Overview' && <span className="nav-indicator" />}
+                                    </NavLink>
+                                ))}
+                            </nav>
+                        </div>
+                    ))}
                 </div>
                 <div className="mt-auto p-3">
                     <div className={`sidebar-help ${collapsed ? 'items-center justify-center px-2' : ''}`}>

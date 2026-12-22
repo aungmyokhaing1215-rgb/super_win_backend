@@ -292,7 +292,7 @@ function CrudDataTable<T extends { id: number }>({
                         aria-labelledby="resource-modal-title"
                     >
                         <h2 id="resource-modal-title" className="text-lg font-semibold text-white">
-                        {editing ? `Edit ${singularTitle}` : `Create ${singularTitle}`}
+                            {editing ? `Edit ${singularTitle}` : `Create ${singularTitle}`}
                         </h2>
                         <p className="mt-1 text-sm text-muted">Changes are saved to the admin API.</p>
                         <form className="mt-6 space-y-4" onSubmit={submit}>
